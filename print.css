@@ -1,0 +1,17 @@
+@page { size: Letter portrait; margin: .55in; }
+
+body { background: #fff; color: #111; font: 11pt/1.42 Georgia, serif; }
+#screen { display: none !important; }
+#print-sheet { display: block; }
+#print-sheet:empty::before { content: 'Complete the mission to print your results.'; }
+.print-heading { border-bottom: 1px solid #333; padding-bottom: .13in; }
+.print-heading h1 { font-size: 23pt; margin-bottom: .06in; }
+.print-heading h2 { font-size: 15pt; margin-bottom: .09in; }
+.print-heading p { overflow-wrap: anywhere; }
+.print-columns { display: grid; grid-template-columns: 1fr 1fr; gap: .28in; margin-top: .2in; }
+.print-camp { break-inside: avoid; }
+.print-camp h2 { font-size: 15pt; margin-bottom: .05in; }
+.print-camp img { width: 1.25in; margin: .12in 0; filter: grayscale(100%); }
+.print-camp ol { margin: 0; padding-left: .22in; }
+.print-camp li { margin: 0 0 .065in; padding-left: .02in; }
+.print-note { border-top: 1px solid #666; margin-top: .18in; padding-top: .09in; }

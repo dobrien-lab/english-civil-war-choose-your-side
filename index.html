@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="A classroom sorting mission about the beliefs that divided England in 1642.">
+  <meta name="theme-color" content="#292620">
+  <title>The English Civil War — Choose Your Side | 1642–1651</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="print.css" media="print">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <div id="screen">
+    <header class="masthead">
+      <div class="wrap masthead-inner">
+        <span class="masthead-title"><span aria-hidden="true">✦</span> The English Civil War</span>
+        <span class="masthead-date">1642–1651</span>
+      </div>
+    </header>
+    <main class="wrap">
+      <section id="briefing" aria-labelledby="title">
+        <div class="hero">
+          <figure class="hero-portrait roundheads">
+            <img src="assets/Roundhead.png" width="1199" height="1312" alt="Roundhead soldier holding a book and musket">
+            <figcaption><strong>Roundheads</strong><span>For Parliament</span></figcaption>
+          </figure>
+          <div class="hero-copy">
+            <p class="eyebrow">Mission briefing <span aria-hidden="true">◆</span> England, 1642</p>
+            <h1 id="title">The English<br> Civil War</h1>
+            <p class="subtitle">Choose Your Side</p>
+            <div class="ornament" aria-hidden="true">✦</div>
+            <p class="story">England, 1642. The nation is divided. King Charles I and Parliament are locked in a struggle over political power, religion, and the future of England. The Cavaliers stand with the king. The Roundheads support Parliament.</p>
+          </div>
+          <figure class="hero-portrait cavaliers">
+            <img src="assets/Cavalier.png" width="1199" height="1312" alt="Cavalier soldier in a feathered hat and burgundy coat">
+            <figcaption><strong>Cavaliers</strong><span>For the King</span></figcaption>
+          </figure>
+        </div>
+        <div class="briefing-panel">
+          <div>
+            <p class="eyebrow">Your assignment</p>
+            <h2>Sort the 14 beliefs</h2>
+            <p>Read each statement carefully. Drag it beneath the soldier who would most likely agree with it. You can also select a card and then choose a faction. Sort all 14 statements before checking your answers.</p>
+          </div>
+          <form id="enlist" autocomplete="off">
+            <div class="names">
+              <label for="first-name">First name<input id="first-name" data-field="firstName" maxlength="60" required></label>
+              <label for="last-name">Last name<input id="last-name" data-field="lastName" maxlength="60" required></label>
+            </div>
+            <label for="class-color">Class color<input id="class-color" data-field="classColor" maxlength="45" placeholder="e.g. Blue" required></label>
+            <button class="primary" type="submit">Begin Mission <span aria-hidden="true">✦</span></button>
+            <p class="fine">Your details and progress stay in this browser.</p>
+          </form>
+        </div>
+      </section>
+
+      <section id="mission" hidden aria-labelledby="mission-title">
+        <header class="mission-header">
+          <div>
+            <p class="eyebrow">England, 1642</p>
+            <h1 id="mission-title" tabindex="-1">Choose Your Side</h1>
+            <p id="student-line" class="fine"></p>
+          </div>
+          <button id="reset" class="quiet" type="button">Start Over</button>
+        </header>
+        <p class="game-directions">Drag a statement into a camp, or select a statement and choose where to place it.</p>
+        <div class="progress-panel">
+          <div class="progress-copy"><strong id="progress-label">0 of 14 beliefs sorted</strong><span id="remaining">14 remaining</span></div>
+          <progress id="progress" max="14" value="0" aria-labelledby="progress-label"></progress>
+        </div>
+        <section id="results" hidden aria-labelledby="results-title" class="results" tabindex="-1">
+          <h2 id="results-title">Mission complete</h2>
+          <p id="result-student"></p>
+          <dl class="score-grid" id="result-scores"></dl>
+          <div class="result-actions">
+            <button class="primary" type="button" data-print="printer">Print Results</button>
+            <button class="secondary" type="button" data-print="pdf">Save Results as PDF</button>
+          </div>
+          <p id="pdf-instructions">For electronic submission, choose <strong>Save as PDF</strong> in your browser’s print dialog. On iOS, open the print preview, then use Share and Save to Files. Upload the PDF to your Schoology assignment.</p>
+          <p class="fine">Suggested filename <span id="pdf-name" class="filename"></span></p>
+        </section>
+        <div id="review" class="review" hidden tabindex="-1"></div>
+        <div class="board" aria-label="Belief sorting board">
+          <section class="camp dispatches" data-zone="unsorted" aria-labelledby="dispatch-title">
+            <div class="camp-top dispatch-top">
+              <span class="dispatch-seal" aria-hidden="true">✦</span>
+              <h2 id="dispatch-title">The Dispatches</h2>
+              <p>Beliefs awaiting a camp</p>
+            </div>
+            <div class="pile" id="pile-unsorted"></div>
+          </section>
+          <section class="camp roundheads" data-zone="roundheads" aria-labelledby="round-title">
+            <div class="camp-top">
+              <img src="assets/Roundhead.png" width="1199" height="1312" alt="Roundhead soldier holding a book and musket">
+              <h2 id="round-title">Roundheads</h2>
+              <p>Parliamentarians</p>
+            </div>
+            <div class="pile" id="pile-roundheads"></div>
+          </section>
+          <section class="camp cavaliers" data-zone="cavaliers" aria-labelledby="cav-title">
+            <div class="camp-top">
+              <img src="assets/Cavalier.png" width="1199" height="1312" alt="Cavalier soldier in a feathered hat and burgundy coat">
+              <h2 id="cav-title">Cavaliers</h2>
+              <p>Royalists</p>
+            </div>
+            <div class="pile" id="pile-cavaliers"></div>
+          </section>
+        </div>
+        <div class="check-bar" id="check-bar">
+          <p id="check-hint">Assign all 14 beliefs to unlock the answer check.</p>
+          <button id="check" class="primary" type="button" disabled>Check My Answers</button>
+        </div>
+        <p class="history-note">These classifications describe broad historical tendencies. Individual Royalists and Parliamentarians held a range of beliefs.</p>
+      </section>
+    </main>
+    <footer class="wrap footer"><span>The English Civil War</span><span>1642–1651</span></footer>
+    <div id="placement" class="placement" hidden aria-label="Place selected statement">
+      <div class="placement-top"><p id="selected-text"></p><button id="cancel" class="quiet" type="button">Cancel</button></div>
+      <div class="placement-buttons">
+        <button type="button" data-place="roundheads" class="place-round">Roundheads</button>
+        <button type="button" data-place="unsorted" class="place-unsorted">Unsorted</button>
+        <button type="button" data-place="cavaliers" class="place-cav">Cavaliers</button>
+      </div>
+    </div>
+    <p id="announce" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+    <p id="storage-note" class="storage-note" role="status" hidden>Progress can’t be saved in this browser. Keep this tab open until you’ve saved your results.</p>
+    <noscript><p class="storage-note">Enable JavaScript to play Choose Your Side.</p></noscript>
+  </div>
+  <article id="print-sheet" aria-label="Printable mission results"></article>
+</body>
+</html>
